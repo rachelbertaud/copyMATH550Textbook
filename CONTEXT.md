@@ -58,3 +58,46 @@ Overleaf with no extra configuration.
   with `### IMPLEMENT: …` stubs for students.
 - Short paragraphs, frequent display equations, and `remark` boxes for
   clarifications (e.g. defining "immersed boundary" vs. domain boundary).
+
+## Reference notes (uploaded PDFs)
+
+Six informal lecture-note PDFs were uploaded as source material. They are
+handwritten/lecture-style (MATH 550, Colorado School of Mines, plus one
+Bayesian statistics lecture) — use them for derivations, examples, and
+intuition when writing chapter text, not as prose to copy verbatim.
+
+- **Core MATH 550 lecture notes** (20 pp.) — the full course arc: collocation
+  vs. Galerkin; finite difference on periodic grids (circulant Laplacian),
+  2D via Kronecker products, GMRES solves; finite elements (weak form, `S α =
+  M f`, locally supported basis); pseudo-spectral/FFT methods; staggered
+  (type-2) grids for Neumann BCs; Poisson/electrostatics with regularized
+  delta functions and immersed-boundary kernel properties; time integration
+  (FE/BE/CN, `τ = Δt/Δx² ≤ 1/2` explicit limit, LU/Cholesky, multigrid,
+  sparse permutations); truncation vs. global error, 0-stability, Lax
+  equivalence, absolute stability regions, FE vs. BE modified equations,
+  operator splitting, exponential integrators (ETDRK4, Kassam–Trefethen
+  Cauchy-integral trick). → supports `FDM/`, `StaggeredGrids/`, `GMRES/`,
+  `IBM/`, `timeStepping/`.
+- **Intro PDE overview "Paul's notes"** (10 pp.) — the three classic PDEs
+  (wave/heat/Laplace), reaction-diffusion and pattern formation, FD stencil
+  `{u(N)+u(S)+u(E)+u(W)−4u(0)} h⁻²`, FEM on arbitrary meshes,
+  Kuramoto–Sivashinsky. → supports `Plots/` and `FDM/` background.
+- **Time-integration notes** (4 pp.) — side-by-side FE/BE/CN/predictor-
+  corrector/explicit midpoint; exponential integrators for `u̇ = Au + B(u)`
+  (KdV via FFT), `A⁻¹(e^{ΔtA} − I)` by Taylor series or Cauchy integral.
+  → `timeStepping/`.
+- **Fourier/spectral details** (5 pp.) — aliasing and the Nyquist mode
+  (`Y_{N/2} cos(Nx/2)`), trig projection vs. interpolation, dealiasing by
+  zero-padding to `2N` (or `3N/2`), FFT convolution property.
+  → `timeStepping/` pseudo-spectral sections and FFT conventions in `code/`.
+- **IMEX "threat level" notes** (2 pp.) — nonlinear PDEs ranked for IMEX
+  treatment: KPP, Allen-Cahn, Gray-Scott (low); KdV, NLS, Monge-Ampère,
+  Eikonal (medium/high). → `timeStepping/` motivation for IMEX/splitting.
+- **Bayesian model comparison lecture** (7 pp.) — ELPD via LOO
+  cross-validation, posterior predictive checks, MAE metrics, MLR with
+  categorical predictors and interaction terms, bias-variance tradeoff.
+  → not tied to a PDE chapter; reference only if a stats appendix is added.
+
+When adding new content from these notes, map it to the closest existing
+chapter folder first, and keep the chapter's `text.tex` and `code/` scripts
+in sync.
